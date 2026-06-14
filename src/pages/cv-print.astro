@@ -1,0 +1,233 @@
+---
+import cv from '../data/cv.json';
+
+// Group work history identically
+const groupedWork = [];
+cv.work.forEach((job) => {
+	const lastGroup = groupedWork[groupedWork.length - 1];
+	if (lastGroup && lastGroup.client === job.client && lastGroup.employer === job.employer) {
+		lastGroup.roles.push(job);
+	} else {
+		groupedWork.push({
+			client: job.client,
+			employer: job.employer,
+			roles: [job]
+		});
+	}
+});
+
+// Helper to parse dates for min/max computation
+const parseDateForSort = (dateStr) => {
+	if (!dateStr || dateStr.toLowerCase() === 'present') {
+		return new Date();
+	}
+	const [year, month] = dateStr.split('-');
+	return new Date(parseInt(year), parseInt(month || 1) - 1);
+};
+
+// Compute overall date range
+groupedWork.forEach((group) => {
+	const startDates = group.roles.map((r) => r.startDate);
+	startDates.sort((a, b) => parseDateForSort(a) - parseDateForSort(b));
+	const minStart = startDates[0];
+
+	const endDates = group.roles.map((r) => r.endDate);
+	let maxEnd = '';
+	if (endDates.some((d) => d.toLowerCase() === 'present')) {
+		maxEnd = 'Present';
+	} else {
+		endDates.sort((a, b) => parseDateForSort(b) - parseDateForSort(a));
+		maxEnd = endDates[0];
+	}
+
+	group.overallDateRange = minStart === maxEnd ? minStart : `${minStart} — ${maxEnd}`;
+});
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{cv.basics.name} — Curriculum Vitae</title>
+		<link rel="stylesheet" href="/fonts.css" />
+		<script is:inline>
+			// Auto trigger print if parameter present
+			if (new URLSearchParams(window.location.search).has('print')) {
+				window.onload = () => {
+					window.print();
+				};
+			}
+		</script>
+	</head>
+	<body class="bg-white text-zinc-950 font-sans antialiased py-12 px-8 max-w-4xl mx-auto">
+		
+		<!-- Floating Print Assist Bar (Hidden during printing) -->
+		<div class="no-print mb-8 p-4 bg-zinc-100 border border-zinc-200 rounded-lg flex justify-between items-center text-sm">
+			<span class="text-zinc-600">Print Preview Mode. Save as PDF using the browser dialog.</span>
+			<div class="flex gap-4">
+				<button 
+					onclick="window.print()" 
+					class="bg-zinc-900 text-white px-4 py-1.5 rounded font-medium hover:bg-zinc-800 transition-colors"
+				>
+					Print / Save PDF
+				</button>
+				<button 
+					onclick="window.history.back()" 
+					class="border border-zinc-300 text-zinc-700 px-4 py-1.5 rounded font-medium hover:bg-zinc-200 transition-colors"
+				>
+					Back
+				</button>
+			</div>
+		</div>
+
+		<!-- CV Header -->
+		<header class="border-b border-zinc-300 pb-6 mb-8 flex justify-between items-start">
+			<div>
+				<h1 class="font-heading text-4xl font-light tracking-tight uppercase text-zinc-900 mb-1">
+					{cv.basics.name}
+				</h1>
+				<p class="text-base text-zinc-600 uppercase tracking-widest font-medium">
+					{cv.basics.label}
+				</p>
+			</div>
+			<div class="text-right text-xs text-zinc-500 space-y-1 font-mono">
+				<p>{cv.basics.location}</p>
+				<p>{cv.basics.email}</p>
+				<p>{cv.basics.phone}</p>
+				<p>github.com/chege</p>
+				<p>linkedin.com/in/christopheregebakken</p>
+			</div>
+		</header>
+
+		<!-- Profile Summary -->
+		<section class="mb-8 page-break-avoid">
+			<h2 class="text-xs uppercase tracking-[0.25em] font-bold text-zinc-400 mb-3 border-b border-zinc-100 pb-1">Profile</h2>
+			<p class="text-sm font-light text-zinc-800 leading-relaxed max-w-3xl">
+				{cv.basics.summary}
+			</p>
+		</section>
+
+		<!-- Core Competencies -->
+		<section class="mb-8 page-break-avoid">
+			<h2 class="text-xs uppercase tracking-[0.25em] font-bold text-zinc-400 mb-3 border-b border-zinc-100 pb-1">Expertise</h2>
+			<div class="grid grid-cols-3 gap-6 text-xs leading-relaxed text-zinc-700">
+				<div>
+					<p class="font-bold text-zinc-800 mb-1">Languages</p>
+					<p>Kotlin, Java, Python, Go, Rust, Ruby, TypeScript</p>
+				</div>
+				<div>
+					<p class="font-bold text-zinc-800 mb-1">Frameworks</p>
+					<p>Spring Boot, Hibernate, React, Angular, Astro</p>
+				</div>
+				<div>
+					<p class="font-bold text-zinc-800 mb-1">Infrastructure &amp; Cloud</p>
+					<p>AWS, Azure, Docker, Kubernetes, Jenkins, GitLab CI</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Work History -->
+		<section class="mb-8">
+			<h2 class="text-xs uppercase tracking-[0.25em] font-bold text-zinc-400 mb-6 border-b border-zinc-100 pb-1">Work History</h2>
+			<div class="space-y-8">
+				{groupedWork.map((group) => (
+					<div class="page-break-avoid">
+						<div class="flex justify-between items-baseline mb-2">
+							<h3 class="font-heading text-xl font-light text-zinc-900">
+								{group.client} {group.employer && group.employer !== group.client && <span class="text-xs font-sans font-normal text-zinc-400">via {group.employer}</span>}
+							</h3>
+							<span class="text-[10px] uppercase tracking-wider font-mono text-zinc-400">
+								{group.overallDateRange}
+							</span>
+						</div>
+
+						<div class="space-y-6 pl-4 border-l border-zinc-200">
+							{group.roles.map((job) => (
+								<div>
+									<div class="flex justify-between items-baseline mb-1">
+										<h4 class="text-sm font-semibold text-zinc-800">
+											{job.project ? `${job.project} — ` : ''}{job.role}
+										</h4>
+										<span class="text-[10px] font-mono text-zinc-400">
+											{job.startDate} — {job.endDate}
+										</span>
+									</div>
+									<p class="text-xs font-light text-zinc-700 leading-relaxed mb-2">
+										{job.summary}
+									</p>
+									{job.highlights && (
+										<ul class="space-y-1 pl-4 list-disc text-[11px] font-light text-zinc-500">
+											{job.highlights.map((highlight) => (
+												<li>{highlight}</li>
+											))}
+										</ul>
+									)}
+								</div>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Education, Certifications & Languages Grid -->
+		<section class="grid grid-cols-2 gap-8 border-t border-zinc-200 pt-8 page-break-avoid">
+			<div>
+				<h2 class="text-xs uppercase tracking-[0.25em] font-bold text-zinc-400 mb-4 border-b border-zinc-100 pb-1">Education</h2>
+				{cv.education.map((edu) => (
+					<div class="mb-4 text-xs">
+						<p class="font-bold text-zinc-800">{edu.degree}</p>
+						<p class="text-zinc-600">{edu.institution} — {edu.period}</p>
+					</div>
+				))}
+			</div>
+			
+			<div>
+				<h2 class="text-xs uppercase tracking-[0.25em] font-bold text-zinc-400 mb-4 border-b border-zinc-100 pb-1">Certifications &amp; Languages</h2>
+				<div class="space-y-4 text-xs">
+					<div>
+						<p class="font-bold text-zinc-800 mb-1">Languages</p>
+						<p class="text-zinc-600">
+							{cv.languages.map((l) => `${l.language} (${l.fluency})`).join(', ')}
+						</p>
+					</div>
+					<div>
+						<p class="font-bold text-zinc-800 mb-1">Certifications</p>
+						<ul class="list-disc pl-4 space-y-1 text-zinc-600 text-[11px]">
+							{cv.certifications.map((c) => (
+								<li>{c.name} ({c.date})</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</body>
+</html>
+
+<style>
+	/* Print specific overrides */
+	@media print {
+		.no-print {
+			display: none !important;
+		}
+		body {
+			padding: 0 !important;
+			margin: 0 !important;
+			color: #000 !important;
+			background: #fff !important;
+		}
+	}
+
+	@page {
+		size: A4;
+		margin: 2cm 1.5cm;
+	}
+
+	.page-break-avoid {
+		page-break-inside: avoid;
+		break-inside: avoid;
+	}
+</style>

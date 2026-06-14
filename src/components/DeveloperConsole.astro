@@ -1,0 +1,93 @@
+---
+---
+<div class="group relative col-span-full overflow-hidden rounded-[2rem] border border-accent bg-surface/80 shadow-[0_30px_90px_rgba(0,0,0,0.45)] md:col-span-6">
+	<div class="flex h-[340px] flex-col overflow-hidden rounded-[calc(2rem-1px)] bg-[linear-gradient(180deg,rgba(30,32,34,0.95),rgba(22,24,25,0.98))] backdrop-blur-sm">
+		<div class="flex items-center justify-between border-b border-accent bg-[rgba(22,24,25,0.76)] px-4 py-3 select-none">
+			<div class="flex items-center gap-1.5">
+				<span class="h-2.5 w-2.5 rounded-full border border-hook/50 bg-hook/20"></span>
+				<span class="h-2.5 w-2.5 rounded-full border border-accent bg-zinc-800/40"></span>
+				<span class="h-2.5 w-2.5 rounded-full border border-accent bg-zinc-800/40"></span>
+			</div>
+
+			<div class="flex gap-2">
+				<div class="flex items-center gap-1.5 rounded-full border border-accent bg-surface px-3 py-1 text-[9px] font-mono uppercase tracking-widest text-white">
+					<span class="h-1 w-1 rounded-full bg-hook"></span>
+					azmarks.rs
+				</div>
+				<div class="flex cursor-pointer items-center gap-1.5 px-3 py-1 text-[9px] font-mono uppercase tracking-widest text-text-primary/40 transition-colors hover:text-text-primary/70">
+					<span class="h-1 w-1 rounded-full bg-white/25"></span>
+					config.yaml
+				</div>
+			</div>
+
+			<div class="flex items-center gap-2">
+				<span class="animate-pulse text-[8px] font-mono uppercase tracking-widest text-hook/80">System Live</span>
+				<span class="h-1.5 w-1.5 rounded-full bg-hook"></span>
+			</div>
+		</div>
+
+		<div class="grid flex-1 grid-cols-1 divide-y divide-accent font-mono text-xs md:grid-cols-5 md:divide-x md:divide-y-0">
+			<div class="col-span-1 flex flex-col justify-between overflow-hidden bg-[rgba(22,24,25,0.2)] p-5 md:col-span-3">
+				<div class="scrollbar-none max-h-[170px] space-y-1.5 overflow-y-auto select-all text-text-primary/70">
+					<div><span class="text-hook">use</span> azure_sdk::subscriptions::Subscription;</div>
+					<div><span class="text-hook">use</span> std::path::PathBuf;</div>
+					<div class="text-text-primary/30">// Initialize CLI bookmark compiler</div>
+					<div><span class="text-hook">pub struct</span> <span class="text-white">BookmarkCompiler</span> &#123;</div>
+					<div class="pl-4">client: <span class="text-accent">SubscriptionClient</span>,</div>
+					<div class="pl-4">out_path: <span class="text-accent">PathBuf</span>,</div>
+					<div>&#125;</div>
+					<div class="pt-2"><span class="text-hook">impl</span> <span class="text-white">BookmarkCompiler</span> &#123;</div>
+					<div class="pl-4"><span class="text-hook">pub fn</span> <span class="text-white">new</span>(path: <span class="text-accent">PathBuf</span>) -&gt; <span class="text-hook">Self</span> &#123;</div>
+					<div class="pl-8"><span class="text-white">Self</span> &#123; client: <span class="text-accent">SubscriptionClient</span>::init(), out_path: path &#125;</div>
+					<div class="pl-4">&#125;</div>
+					<div>&#125;</div>
+				</div>
+				<div class="flex justify-between border-t border-accent pt-4 text-[9px] uppercase tracking-widest text-text-primary/30">
+					<span>UTF-8 // Rust v1.78</span>
+					<span class="text-hook">Ln 14, Col 8</span>
+				</div>
+			</div>
+
+			<div class="col-span-1 flex flex-col justify-between bg-[rgba(22,24,25,0.62)] p-5 md:col-span-2">
+				<div class="space-y-2 text-[10px]">
+					<div class="flex items-center gap-1.5 text-text-primary/40">
+						<span>$</span>
+						<span class="text-text-primary/90">cargo run --release</span>
+					</div>
+					<div class="text-text-primary/55">Compiling azmarks v1.4.0 ...</div>
+					<div class="text-text-primary/55">Finished release [optimized] target(s) in 0.45s</div>
+					<div class="flex items-start gap-2 text-text-primary/80 pt-1">
+						<span class="text-hook">✔</span>
+						<span>Subscriptions scanned: 2</span>
+					</div>
+					<div class="flex items-start gap-2 text-text-primary/80">
+						<span class="text-hook">✔</span>
+						<span>Resources compiled: 142</span>
+					</div>
+					<div class="flex items-start gap-2 text-text-primary/60 italic pl-4">
+						<span>- VMs: 24, databases: 12, aks: 4</span>
+					</div>
+					<div class="flex items-start gap-2 text-text-primary/95 pt-1 font-semibold">
+						<span class="text-hook">✔</span>
+						<span>HTML bookmark exported!</span>
+					</div>
+				</div>
+				<div class="flex items-center justify-between border-t border-accent pt-4 text-[9px] uppercase tracking-widest text-text-primary/30">
+					<span>bash // active</span>
+					<span class="h-1.5 w-1.5 animate-ping rounded-full bg-hook"></span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	/* Hide scrollbar for clean IDE look */
+	.scrollbar-none::-webkit-scrollbar {
+		display: none;
+	}
+	.scrollbar-none {
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+</style>

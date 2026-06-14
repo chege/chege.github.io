@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FloatingNav from '../components/FloatingNav.astro';
+import cv from '../data/cv.json';
+
+// Group consecutive work experiences by client and employer
+const groupedWork = [];
+cv.work.forEach((job) => {
+	const lastGroup = groupedWork[groupedWork.length - 1];
+	if (lastGroup && lastGroup.client === job.client && lastGroup.employer === job.employer) {
+		lastGroup.roles.push(job);
+	} else {
+		groupedWork.push({
+			client: job.client,
+			employer: job.employer,
+			roles: [job]
+		});
+	}
+});
+
+// Helper to parse dates for min/max computation
+const parseDateForSort = (dateStr) => {
+	if (!dateStr || dateStr.toLowerCase() === 'present') {
+		return new Date(); // Treat Present as current date
+	}
+	const [year, month] = dateStr.split('-');
+	return new Date(parseInt(year), parseInt(month || 1) - 1);
+};
+
+// Compute overall date range for each group
+groupedWork.forEach((group) => {
+	const startDates = group.roles.map((r) => r.startDate);
+	startDates.sort((a, b) => parseDateForSort(a) - parseDateForSort(b));
+	const minStart = startDates[0];
+
+	const endDates = group.roles.map((r) => r.endDate);
+	let maxEnd = '';
+	if (endDates.some((d) => d.toLowerCase() === 'present')) {
+		maxEnd = 'Present';
+	} else {
+		endDates.sort((a, b) => parseDateForSort(b) - parseDateForSort(a));
+		maxEnd = endDates[0];
+	}
+
+	group.overallDateRange = minStart === maxEnd ? minStart : `${minStart} — ${maxEnd}`;
+});
+---
+
+<Layout title="Experience | Christopher Chege">
+	<FloatingNav />
+	
+	<main class="min-h-screen bg-canvas text-ink">
+		<!-- Header Section -->
+		<section class="pt-40 pb-24 px-6">
+			<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
+				<div class="max-w-4xl">
+					<p class="text-xs uppercase tracking-[0.3em] font-bold text-muted-grey mb-8">History</p>
+					<h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-light leading-[1.05] tracking-tight text-balance">
+						Twenty years of building platforms and solving technical problems.
+					</h1>
+				</div>
+				<div class="shrink-0 pb-2">
+					<a 
+						href="/cv-print?print" 
+						class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold border border-line px-5 py-2.5 rounded-full hover:text-muted-grey transition-colors"
+					>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+						</svg>
+						Export PDF
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Timeline Section -->
+		<section class="pb-32 px-6 border-t border-line pt-24">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+				<div class="md:col-span-4">
+					<h2 class="font-heading text-xs uppercase tracking-[0.3em] font-bold text-muted-grey">Work Experience</h2>
+				</div>
+				<div class="md:col-span-8 space-y-16">
+					{groupedWork.map((group) => (
+						<div class="border-l border-line pl-8 relative">
+							<!-- Node Marker -->
+							<div class="absolute -left-[4px] top-2 h-2 w-2 rounded-full bg-line"></div>
+							
+							<div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-6 gap-2">
+								<h3 class="font-heading text-2xl font-light">
+									{group.client} {group.employer && group.employer !== group.client && <span class="text-sm font-sans font-normal text-muted-grey">via {group.employer}</span>}
+								</h3>
+								<span class="text-[10px] uppercase tracking-widest text-muted-grey font-medium font-sans">
+									{group.overallDateRange}
+								</span>
+							</div>
+
+							<div class="space-y-12 pl-4 border-l border-line">
+								{group.roles.map((job) => (
+									<div class="relative">
+										<!-- Role Dot -->
+										<div class="absolute -left-[20px] top-2 h-1 w-1 rounded-full bg-muted-grey/50"></div>
+										
+										<div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-2 gap-1">
+											<h4 class="text-lg font-medium text-ink font-sans">
+												{job.project ? `${job.project} — ` : ''}{job.role}
+											</h4>
+											<span class="text-[10px] uppercase tracking-wider text-muted-grey font-sans">
+												{job.startDate} — {job.endDate}
+											</span>
+										</div>
+
+										<p class="text-sm font-light leading-relaxed text-ink opacity-85 mb-4 max-w-2xl font-sans">
+											{job.summary}
+										</p>
+
+										{job.highlights && (
+											<ul class="space-y-2 mb-6">
+												{job.highlights.map((highlight) => (
+													<li class="flex items-start text-xs font-light text-muted-grey font-sans">
+														<span class="text-line mr-3 text-[10px] mt-0.5">→</span>
+														<span>{highlight}</span>
+													</li>
+												))}
+											</ul>
+										)}
+
+										<div class="flex flex-wrap gap-2 border-t border-line pt-4">
+											{job.technologies.map((tech) => (
+												<span class="rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[9px] uppercase tracking-wider font-sans text-muted-grey">
+													{tech}
+												</span>
+											))}
+										</div>
+									</div>
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Credentials Grid Details -->
+		<section class="py-32 px-6 border-t border-line">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+				<div class="md:col-span-4">
+					<h2 class="font-heading text-xs uppercase tracking-[0.3em] font-bold text-muted-grey">Education &amp; Background</h2>
+				</div>
+				<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-sm leading-relaxed">
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Education</p>
+						{cv.education.map((edu) => (
+							<div class="mb-4 font-sans">
+								<p class="font-medium text-ink">{edu.degree}</p>
+								<p class="text-muted-grey text-xs">{edu.institution} — {edu.period}</p>
+							</div>
+						))}
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Courses &amp; Certifications</p>
+						{cv.certifications.map((cert) => (
+							<div class="mb-3 font-sans">
+								<p class="font-medium text-ink">{cert.name}</p>
+								<p class="text-muted-grey text-xs">{cert.date}</p>
+							</div>
+						))}
+					</div>
+					{cv.volunteerism && (
+						<div>
+							<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Volunteerism</p>
+							{cv.volunteerism.map((vol) => (
+								<div class="mb-3 font-sans">
+									<p class="font-medium text-ink">{vol.role}</p>
+									<p class="text-muted-grey text-xs">{vol.organization} — {vol.period}</p>
+								</div>
+							))}
+						</div>
+					)}
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Languages</p>
+						{cv.languages.map((lang) => (
+							<div class="mb-2 font-sans">
+								<p class="font-medium text-ink">{lang.language}</p>
+								<p class="text-muted-grey text-xs">{lang.fluency}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer matching custom footer layout -->
+	<footer class="py-24 px-6 border-t border-line bg-canvas text-ink">
+		<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Inquiries</p>
+				<a href={`mailto:${cv.basics.email}`} class="text-xl md:text-2xl font-light border-b border-transparent hover:border-ink transition-colors break-all">
+					{cv.basics.email}
+				</a>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Location</p>
+				<p class="text-sm text-muted-grey leading-relaxed">
+					{cv.basics.location}
+				</p>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Social</p>
+				<div class="flex flex-col gap-2">
+					<a href="https://github.com/chege" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">GitHub</a>
+					<a href="https://linkedin.com/in/christopheregebakken" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+		<div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-line flex justify-between">
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">© {new Date().getFullYear()} {cv.basics.name}</span>
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">Full Stack &amp; Platform Engineering</span>
+		</div>
+	</footer>
+</Layout>

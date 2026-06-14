@@ -1,0 +1,272 @@
+---
+---
+<canvas id="ethereal-canvas" class="fixed inset-0 z-[50] pointer-events-none w-full h-full"></canvas>
+
+<script>
+  class Runner {
+    constructor(canvas, ctx, colors) {
+      this.canvas = canvas;
+      this.ctx = ctx;
+      this.colors = colors;
+      this.x = 0;
+      this.y = 0;
+      this.vx = 0;
+      this.vy = 0;
+      this.state = 'IDLE'; // IDLE, RUN, PRE_JUMP, JUMP, FALL, LAND
+      this.targetBox = null;
+      this.currentBox = null;
+      this.boxes = [];
+      this.frame = 0;
+      this.facing = 1;
+      this.stateTimer = 0;
+    }
+
+    updateBoxes() {
+      const elements = document.querySelectorAll('.project-card-target');
+      this.boxes = Array.from(elements).map(el => {
+        const rect = el.getBoundingClientRect();
+        // Use viewport-relative coordinates since canvas is fixed
+        return {
+          x: rect.left,
+          y: rect.top,
+          w: rect.width,
+          h: rect.height,
+          visible: rect.top < window.innerHeight && rect.bottom > 0
+        };
+      }).filter(b => b.visible);
+
+      if (!this.currentBox && this.boxes.length > 0) {
+        this.currentBox = this.boxes[0];
+        this.x = this.currentBox.x + 20;
+        this.y = this.currentBox.y;
+      }
+    }
+
+    update(time) {
+      if (this.boxes.length === 0) {
+        this.updateBoxes();
+        return;
+      }
+
+      const gravity = 0.45;
+      const runSpeed = 4.2;
+      const jumpPowerX = 6;
+      const jumpPowerY = -11;
+
+      switch(this.state) {
+        case 'IDLE':
+          this.vx = 0;
+          this.vy = 0;
+          if (Math.random() > 0.985) {
+            this.findNextBox();
+            if (this.targetBox) this.state = 'RUN';
+          }
+          break;
+
+        case 'RUN':
+          const dx = (this.targetBox.x + this.targetBox.w / 2) - this.x;
+          this.facing = dx > 0 ? 1 : -1;
+          this.vx = this.facing * runSpeed;
+
+          // Check if we need to jump
+          const distToEdge = this.facing === 1 
+            ? (this.currentBox.x + this.currentBox.w) - this.x
+            : this.x - this.currentBox.x;
+
+          if (distToEdge < 40) {
+            this.state = 'PRE_JUMP';
+            this.stateTimer = 6; // Frames of crouch before leap
+          }
+          break;
+
+        case 'PRE_JUMP':
+          this.vx *= 0.8;
+          this.stateTimer--;
+          if (this.stateTimer <= 0) {
+            this.state = 'JUMP';
+            this.vy = jumpPowerY;
+            this.vx = this.facing * jumpPowerX;
+          }
+          break;
+
+        case 'JUMP':
+        case 'FALL':
+          this.vy += gravity;
+          if (this.vy > 0) this.state = 'FALL';
+
+          // Collision detection with boxes
+          this.boxes.forEach(box => {
+            if (this.vy > 0 && 
+                this.x > box.x && this.x < box.x + box.w && 
+                this.y > box.y - 15 && this.y < box.y + 5) {
+              this.y = box.y;
+              this.vy = 0;
+              this.vx = 0;
+              this.currentBox = box;
+              this.state = 'LAND';
+              this.stateTimer = 10;
+            }
+          });
+
+          // Fell off screen
+          if (this.y > window.innerHeight + 100) {
+            this.reset();
+          }
+          break;
+
+        case 'LAND':
+          this.vx = 0;
+          this.vy = 0;
+          this.stateTimer--;
+          if (this.stateTimer <= 0) this.state = 'IDLE';
+          break;
+      }
+
+      this.x += this.vx;
+      this.y += this.vy;
+      this.frame += 0.2;
+    }
+
+    findNextBox() {
+      // Find a box that isn't the current one and is somewhat nearby
+      const candidates = this.boxes.filter(b => b !== this.currentBox);
+      if (candidates.length > 0) {
+        // Sort by distance to find a reasonable jump target
+        candidates.sort((a, b) => {
+          const distA = Math.abs(a.x - this.x);
+          const distB = Math.abs(b.x - this.x);
+          return distA - distB;
+        });
+        this.targetBox = candidates[0];
+      }
+    }
+
+    reset() {
+      this.updateBoxes();
+      if (this.boxes.length > 0) {
+        this.currentBox = this.boxes[0];
+        this.x = this.currentBox.x + 20;
+        this.y = this.currentBox.y;
+        this.vy = 0;
+        this.vx = 0;
+        this.state = 'IDLE';
+      }
+    }
+
+    draw() {
+      const { ctx, x, y, frame, facing, state } = this;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(facing, 1);
+      
+      ctx.strokeStyle = '#FFFFFF'; // High contrast on top of boxes
+      ctx.lineWidth = 1.8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const headSize = 4.5;
+      const torsoHeight = 14;
+      const limbScale = 11;
+
+      // Squish and stretch logic
+      let stretchY = 1;
+      let offsetY = 0;
+
+      if (state === 'PRE_JUMP' || state === 'LAND') {
+        stretchY = 0.6; // Squat
+        offsetY = 5;
+      } else if (state === 'JUMP' || state === 'FALL') {
+        stretchY = 1.2; // Stretch
+        offsetY = -2;
+      }
+
+      ctx.translate(0, offsetY);
+      ctx.scale(1, stretchY);
+
+      // 1. Head
+      ctx.beginPath();
+      ctx.arc(0, -torsoHeight - headSize - 3, headSize, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 2. Torso
+      ctx.beginPath();
+      ctx.moveTo(0, -torsoHeight - 2);
+      ctx.lineTo(0, -2);
+      ctx.stroke();
+
+      // 3. Limbs (PoP Style Procedural)
+      const t = frame;
+      if (state === 'RUN') {
+        // Legs
+        const l1 = Math.sin(t) * 12;
+        const l2 = Math.sin(t + Math.PI) * 12;
+        ctx.beginPath();
+        ctx.moveTo(0, -2); ctx.lineTo(l1, 10); // Foot 1
+        ctx.moveTo(0, -2); ctx.lineTo(l2, 10); // Foot 2
+        ctx.stroke();
+        // Arms
+        ctx.beginPath();
+        ctx.moveTo(0, -torsoHeight + 4); ctx.lineTo(-l1 * 0.7, -torsoHeight + 12);
+        ctx.moveTo(0, -torsoHeight + 4); ctx.lineTo(-l2 * 0.7, -torsoHeight + 12);
+        ctx.stroke();
+      } else if (state === 'JUMP' || state === 'FALL') {
+        // Dynamic Leap Pose
+        ctx.beginPath();
+        ctx.moveTo(0, -2); ctx.lineTo(-8, 8); // Trailing leg
+        ctx.moveTo(0, -2); ctx.lineTo(6, 4); // Forward leg
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -torsoHeight + 4); ctx.lineTo(10, -torsoHeight - 8); // Leading arm
+        ctx.stroke();
+      } else if (state === 'PRE_JUMP' || state === 'LAND') {
+        // Deep crouch
+        ctx.beginPath();
+        ctx.moveTo(0, -2); ctx.lineTo(-8, 5); ctx.moveTo(-8, 5); ctx.lineTo(0, 8);
+        ctx.moveTo(0, -2); ctx.lineTo(8, 5); ctx.moveTo(8, 5); ctx.lineTo(0, 8);
+        ctx.stroke();
+      } else {
+        // Idle (Small breathing)
+        const breathe = Math.sin(t * 0.5) * 1;
+        ctx.beginPath();
+        ctx.moveTo(0, -2); ctx.lineTo(-4, 10); ctx.moveTo(0, -2); ctx.lineTo(4, 10);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+  }
+
+  const canvas = document.getElementById('ethereal-canvas');
+  const ctx = canvas?.getContext('2d');
+  
+  if (canvas && ctx) {
+    let width, height;
+    const colors = { accent: '#C4C5C4' };
+    const runner = new Runner(canvas, ctx, colors);
+
+    const refresh = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      runner.updateBoxes();
+    };
+
+    window.addEventListener('resize', refresh);
+    window.addEventListener('scroll', () => runner.updateBoxes(), { passive: true });
+    
+    // Periodically re-sync to handle dynamic content or layout shifts
+    setInterval(() => runner.updateBoxes(), 2000);
+
+    const animate = (time) => {
+      ctx.clearRect(0, 0, width, height);
+      runner.update(time);
+      runner.draw();
+      requestAnimationFrame(animate);
+    };
+
+    // Defer start to let layout settle
+    setTimeout(() => {
+      refresh();
+      requestAnimationFrame(animate);
+    }, 200);
+  }
+</script>

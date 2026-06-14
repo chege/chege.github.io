@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FloatingNav from '../components/FloatingNav.astro';
+import cv from '../data/cv.json';
+---
+
+<Layout title={`${cv.basics.name} | Full Stack & Platform Engineer`}>
+	<FloatingNav />
+	
+	<main class="min-h-screen bg-canvas text-ink">
+		<!-- Hero Section -->
+		<section class="pt-40 pb-24 px-6">
+			<div class="max-w-7xl mx-auto">
+				<p class="text-xs uppercase tracking-[0.3em] font-bold text-muted-grey mb-8">The Profile</p>
+				<h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-light leading-[1.1] tracking-tight max-w-4xl text-balance">
+					Building platforms that scale, clean APIs, and keeping things simple.
+				</h1>
+			</div>
+		</section>
+
+		<!-- Bio Section -->
+		<section class="pb-32 px-6 border-t border-line pt-24">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-20">
+				<div class="md:col-span-5">
+					<img 
+						src="/assets/christopher.jpg" 
+						alt={cv.basics.name} 
+						loading="lazy" 
+						class="w-full aspect-[4/5] object-cover border border-line grayscale"
+					/>
+					<p class="mt-6 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-grey">
+						{cv.basics.name} — {cv.basics.label}
+					</p>
+				</div>
+				<div class="md:col-span-7 space-y-8 text-lg leading-relaxed text-ink opacity-85 font-light">
+					<p>
+						{cv.basics.summary}
+					</p>
+					<p>
+						For me, software architecture is a risk management tool, not an ivory tower exercise. I don't build monument code or chase technical trends. True mastery in IT isn't making simple things look complex—it's about making complex systems simple enough that they don't break when you go home for the weekend.
+					</p>
+					<p>
+						A good architect shouldn't act as a gatekeeper; they should be an amplifier who makes the entire team smarter. I focus on clear trade-offs and keeping codebases clean—because the best platform is the one you don't notice is there.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Credentials Section -->
+		<section class="py-32 px-6 border-t border-line">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+				<div class="md:col-span-4">
+					<h2 class="font-heading text-xs uppercase tracking-[0.3em] font-bold text-muted-grey">Credentials</h2>
+				</div>
+				<div class="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-12 text-sm leading-relaxed">
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Education</p>
+						{cv.education.map((edu) => (
+							<div class="mb-4">
+								<p class="font-medium text-ink">{edu.degree}</p>
+								<p class="text-muted-grey text-xs">{edu.institution} — {edu.period}</p>
+							</div>
+						))}
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Languages</p>
+						{cv.languages.map((lang) => (
+							<div class="mb-2">
+								<p class="font-medium text-ink">{lang.language}</p>
+								<p class="text-muted-grey text-xs">{lang.fluency}</p>
+							</div>
+						))}
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Certifications</p>
+						{cv.certifications.map((cert) => (
+							<div class="mb-3">
+								<p class="font-medium text-ink">{cert.name}</p>
+								<p class="text-muted-grey text-xs">{cert.date}</p>
+							</div>
+						))}
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-[0.2em] text-muted-grey mb-3">Core Expertise</p>
+						<p class="text-muted-grey leading-relaxed">
+							Languages: Kotlin, Java, Go, Rust, Python, TypeScript<br/>
+							Frameworks: Spring Boot, Angular, React, Astro<br/>
+							Infrastructure: AWS, Azure, Docker, Kubernetes, Jenkins, GitLab CI
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Footer matching custom footer layout -->
+	<footer class="py-24 px-6 border-t border-line bg-canvas text-ink">
+		<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Inquiries</p>
+				<a href={`mailto:${cv.basics.email}`} class="text-xl md:text-2xl font-light border-b border-transparent hover:border-ink transition-colors break-all">
+					{cv.basics.email}
+				</a>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Location</p>
+				<p class="text-sm text-muted-grey leading-relaxed">
+					{cv.basics.location}
+				</p>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Social</p>
+				<div class="flex flex-col gap-2">
+					<a href="https://github.com/chege" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">GitHub</a>
+					<a href="https://linkedin.com/in/christopheregebakken" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+		<div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-line flex justify-between">
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">© {new Date().getFullYear()} {cv.basics.name}</span>
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">Full Stack &amp; Platform Engineering</span>
+		</div>
+	</footer>
+</Layout>

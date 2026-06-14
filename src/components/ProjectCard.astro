@@ -1,0 +1,75 @@
+---
+interface Props {
+	title: string;
+	summary: string;
+	tech: string[];
+	url: string;
+	image?: string;
+	className?: string;
+}
+
+const { title, summary, tech, url, image, className = "" } = Astro.props;
+---
+
+<a 
+	href={url} 
+	target="_blank"
+	class={`group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-accent bg-surface/80 p-6 backdrop-blur-sm transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-zinc-700/80 hover:bg-surface hover:shadow-[0_30px_70px_rgba(0,0,0,0.45)] md:p-8 ${className}`}
+>
+	{image && (
+		<div 
+			class="absolute inset-0 z-0 opacity-0 scale-[0.98] transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:opacity-20 group-hover:scale-100"
+			style={`background-image: url('${image}'); background-size: cover; background-position: center;`}
+		>
+			<div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent"></div>
+		</div>
+	)}
+
+	<div class="absolute top-4 right-4 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center gap-2">
+		<span class="text-[8px] font-mono uppercase tracking-tighter text-hook">System Online</span>
+		<span class="relative flex h-1.5 w-1.5">
+			<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hook opacity-75"></span>
+			<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-hook"></span>
+		</span>
+	</div>
+
+	<div class="relative z-10 flex flex-col gap-3">
+		<div class="flex justify-between items-start">
+			<h3 class="text-xl font-medium tracking-[-0.03em] text-text-primary transition-colors duration-300 group-hover:text-white font-sans">
+				{title}
+			</h3>
+			<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="h-4 w-4 text-text-primary/35 transition-all duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-hook">
+				<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+			</svg>
+		</div>
+		<p class="max-w-[95%] text-sm leading-relaxed text-text-primary/62 font-sans font-light">
+			{summary}
+		</p>
+	</div>
+
+	<div class="relative z-10 flex flex-wrap gap-2 mt-8">
+		{tech.map((t) => (
+			<span class="rounded-full border border-accent bg-zinc-800/40 px-2.5 py-1 text-xs font-sans text-text-primary/70">
+				{t}
+			</span>
+		))}
+	</div>
+</a>
+
+<style>
+	a::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+		opacity: 0.18;
+		transition: opacity 0.5s ease;
+	}
+	
+	a:hover::before {
+		opacity: 0.3;
+	}
+</style>

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import FloatingNav from '../../components/FloatingNav.astro';
+import cv from '../../data/cv.json';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const formatDate = (date: Date) => {
+	return date.toLocaleDateString('en-US', {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+	});
+};
+---
+
+<Layout title={`${post.data.title} | Blog`}>
+	<FloatingNav />
+	
+	<main class="min-h-screen bg-canvas text-ink">
+		<article class="mx-auto max-w-3xl px-6 pb-16 pt-36">
+			<header class="mb-12">
+				<time class="mb-4 block text-[10px] uppercase tracking-[0.22em] text-muted-grey font-medium">
+					{formatDate(post.data.date)}
+				</time>
+				<h1 class="text-3xl md:text-5xl font-light font-heading leading-tight tracking-tight text-ink">
+					{post.data.title}
+				</h1>
+			</header>
+			
+			<div class="content leading-relaxed text-ink opacity-85 font-sans font-light">
+				<Content />
+			</div>
+
+			<footer class="mt-20 border-t border-line pt-8">
+				<a href="/blog" class="text-xs uppercase tracking-[0.22em] text-muted-grey transition-colors hover:text-ink font-medium">
+					← Back to Blog
+				</a>
+			</footer>
+		</article>
+	</main>
+
+	<!-- Footer matching custom footer layout -->
+	<footer class="py-24 px-6 border-t border-line bg-canvas text-ink">
+		<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Inquiries</p>
+				<a href={`mailto:${cv.basics.email}`} class="text-xl md:text-2xl font-light border-b border-transparent hover:border-ink transition-colors">
+					{cv.basics.email}
+				</a>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Location</p>
+				<p class="text-sm text-muted-grey leading-relaxed">
+					{cv.basics.location}
+				</p>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Social</p>
+				<div class="flex flex-col gap-2">
+					<a href="https://github.com/chege" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">GitHub</a>
+					<a href="https://linkedin.com/in/christopheregebakken" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+		<div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-line flex justify-between">
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">© {new Date().getFullYear()} {cv.basics.name}</span>
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">Full Stack &amp; Platform Engineering</span>
+		</div>
+	</footer>
+</Layout>
+
+<style is:global>
+	.content h2 {
+		@apply mt-12 mb-6 text-xl font-light font-heading tracking-tight text-ink;
+	}
+	.content p {
+		@apply mb-6 text-base font-sans font-light text-ink opacity-85 leading-relaxed;
+	}
+	.content ul {
+		@apply list-disc list-inside mb-6 space-y-2 text-sm font-sans font-light text-ink opacity-80;
+	}
+	.content blockquote {
+		@apply border-l-2 border-line pl-6 italic text-muted-grey my-10;
+	}
+	.content strong {
+		@apply font-medium text-ink;
+	}
+</style>

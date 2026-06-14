@@ -1,0 +1,90 @@
+---
+---
+<section class="relative mx-auto flex max-w-6xl flex-col gap-10 overflow-visible px-6 pb-20 pt-36 md:pt-44">
+	<!-- Ambient Brand Glowing Spotlights -->
+	<div class="pointer-events-none absolute -left-16 top-12 h-[320px] w-[320px] rounded-full bg-hook/10 blur-[120px]"></div>
+	<div class="pointer-events-none absolute right-0 top-24 h-[260px] w-[260px] rounded-full bg-white/5 blur-[120px]"></div>
+
+	<div class="status-badge relative z-10 inline-flex items-center gap-2.5 rounded-full border border-accent bg-surface/50 px-4 py-1.5 text-xs text-text-primary shadow-lg shadow-black/20" style="--hero-delay: 0.04s">
+		<span class="relative flex h-1.5 w-1.5">
+			<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hook opacity-75"></span>
+			<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-hook"></span>
+		</span>
+		Available for work
+	</div>
+
+	<div class="relative z-10 max-w-5xl">
+		<p class="hero-fade mb-5 text-[11px] font-mono uppercase tracking-[0.3em] text-text-primary/50" style="--hero-delay: 0.12s">
+			Senior Full Stack Developer
+		</p>
+		<h1 class="hero-title text-5xl font-light font-serif leading-[1.07] tracking-[-0.02em] text-white sm:text-6xl md:text-7xl lg:text-[5.6rem]">
+			<span class="hero-word" style="--delay: 1">Building</span>
+			<span class="hero-word" style="--delay: 2">robust</span>
+			<span class="hero-word" style="--delay: 3">systems</span><br />
+			<span class="hero-word" style="--delay: 4">and</span>
+			<span class="hero-word text-hook" style="--delay: 5">refined</span>
+			<span class="hero-word" style="--delay: 6">interfaces.</span>
+		</h1>
+	</div>
+
+	<p class="hero-fade relative z-10 max-w-2xl text-lg leading-relaxed text-text-primary/75 md:text-xl" style="--hero-delay: 0.26s">
+		Senior Full Stack Developer specializing in scalable architecture, performance optimization, and minimalist UI.
+	</p>
+
+	<div class="hero-fade relative z-10 flex flex-wrap gap-3.5" style="--hero-delay: 0.34s">
+		<a href="/projects" class="rounded-full bg-white px-6 py-2.5 text-sm font-sans font-medium text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-[0_12px_24px_rgba(255,255,255,0.08)]">
+			View Work
+		</a>
+		<a href="/contact" class="rounded-full bg-[#3f3f46]/40 px-6 py-2.5 text-sm font-sans font-medium text-[#f4f4f5] border border-transparent transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3f3f46]/70">
+			Contact
+		</a>
+	</div>
+
+	<div class="hero-fade relative z-10 grid gap-4 pt-2 md:grid-cols-3" style="--hero-delay: 0.42s">
+		<div class="rounded-2xl border border-accent bg-surface/60 px-5 py-5 backdrop-blur-sm">
+			<div class="mb-2 text-[10px] font-mono uppercase tracking-[0.24em] text-text-primary/50">Architecture</div>
+			<p class="text-sm leading-relaxed text-text-primary/80">Platform design that stays fast, understandable, and easy to evolve.</p>
+		</div>
+		<div class="rounded-2xl border border-accent bg-surface/60 px-5 py-5 backdrop-blur-sm">
+			<div class="mb-2 text-[10px] font-mono uppercase tracking-[0.24em] text-text-primary/50">Frontend systems</div>
+			<p class="text-sm leading-relaxed text-text-primary/80">Interfaces with calmer hierarchy, cleaner spacing, and stronger interaction feedback.</p>
+		</div>
+		<div class="rounded-2xl border border-accent bg-surface/60 px-5 py-5 backdrop-blur-sm">
+			<div class="mb-2 text-[10px] font-mono uppercase tracking-[0.24em] text-text-primary/50">Performance</div>
+			<p class="text-sm leading-relaxed text-text-primary/80">Production-focused delivery with an eye on responsiveness, reliability, and polish.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes hero-rise {
+		0% {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	
+	.hero-word,
+	.hero-fade {
+		opacity: 0;
+		animation: hero-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+		animation-delay: var(--hero-delay, calc(var(--delay) * 0.08s));
+	}
+
+	.hero-word {
+		display: inline-block;
+		margin-right: 0.15em;
+	}
+	
+	@media (prefers-reduced-motion: reduce) {
+		.hero-word,
+		.hero-fade {
+			animation: none;
+			opacity: 1;
+		}
+	}
+</style>

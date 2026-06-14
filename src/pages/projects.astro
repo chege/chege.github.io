@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FloatingNav from '../components/FloatingNav.astro';
+import { getCollection } from 'astro:content';
+import cv from '../data/cv.json';
+
+const projects = await getCollection('projects');
+const sortedProjects = projects.sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
+
+const featuredProject = sortedProjects.find((p) => p.slug === 'googletest-json-serde') || sortedProjects[0];
+const utilityProjects = sortedProjects.filter((p) => p.slug !== 'googletest-json-serde');
+---
+
+<Layout title="Projects | Christopher Chege">
+	<FloatingNav />
+	
+	<main class="min-h-screen bg-canvas text-ink">
+		<!-- Page Header -->
+		<section class="pt-40 pb-24 px-6">
+			<div class="max-w-7xl mx-auto">
+				<p class="text-xs uppercase tracking-[0.3em] font-bold text-muted-grey mb-8">Selected Works</p>
+				<h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-light leading-[1.05] tracking-tight max-w-4xl text-balance">
+					Software libraries and developer utilities.
+				</h1>
+			</div>
+		</section>
+
+		<!-- Featured Project Section -->
+		<section class="pb-20 px-6 border-t border-line pt-24">
+			<div class="max-w-7xl mx-auto">
+				<p class="text-xs uppercase tracking-[0.25em] font-semibold text-muted-grey mb-6">Featured Library</p>
+				
+				<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+					<!-- Featured Image -->
+					<div class="lg:col-span-7 bg-canvas border border-line overflow-hidden w-full aspect-[16/10]">
+						<img 
+							src="/assets/googletest_serde.png" 
+							alt={featuredProject.data.title} 
+							loading="lazy" 
+							class="w-full h-full object-cover grayscale"
+						/>
+					</div>
+					
+					<!-- Featured Details -->
+					<div class="lg:col-span-5 space-y-6">
+						<div>
+							<h2 class="font-heading text-3xl md:text-4xl font-light text-ink">
+								{featuredProject.data.title}
+							</h2>
+							<p class="text-xs text-muted-grey uppercase tracking-wider mt-2 font-sans">
+								{featuredProject.data.tech.join(' / ')}
+							</p>
+						</div>
+						
+						<p class="text-base font-light leading-relaxed text-ink opacity-85 font-sans">
+							{featuredProject.data.summary}
+						</p>
+						
+						{featuredProject.data.highlights && (
+							<ul class="space-y-2 pt-2">
+								{featuredProject.data.highlights.map((highlight) => (
+									<li class="flex items-start text-xs font-light text-muted-grey font-sans">
+										<span class="text-line mr-3 text-[10px] mt-0.5">→</span>
+										<span>{highlight}</span>
+									</li>
+								))}
+							</ul>
+						)}
+						
+						<div class="pt-4">
+							<a 
+								href={featuredProject.data.url} 
+								target="_blank" 
+								rel="noopener noreferrer" 
+								class="inline-block text-xs uppercase tracking-widest font-semibold border-b border-ink hover:text-muted-grey hover:border-muted-grey transition-colors pb-1"
+							>
+								View Library on GitHub →
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Utilities Section -->
+		<section class="py-24 px-6 border-t border-line">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+				<div class="md:col-span-4">
+					<h2 class="font-heading text-xs uppercase tracking-[0.3em] font-bold text-muted-grey">
+						Open Source &amp; Micro-Tools
+					</h2>
+					<p class="text-sm font-light text-muted-grey mt-4 leading-relaxed font-sans max-w-xs">
+						A collection of lightweight developer utilities, clipboard managers, and Azure cloud bookmark generators built to automate daily development workflows.
+					</p>
+				</div>
+				<div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-16">
+					{utilityProjects.map((project, index) => (
+						<a 
+							href={project.data.url} 
+							target="_blank" 
+							rel="noopener noreferrer" 
+							class="group block border-l border-line pl-6 relative hover:border-muted-grey transition-colors font-sans"
+						>
+							<div class="absolute -left-[4px] top-2 h-2 w-2 rounded-full bg-line group-hover:bg-muted-grey transition-colors"></div>
+							
+							<div class="flex items-baseline justify-between gap-2">
+								<h3 class="font-heading text-xl font-light text-ink group-hover:text-muted-grey transition-colors">
+									{project.data.title}
+								</h3>
+								<span class="text-[9px] uppercase tracking-widest text-muted-grey">
+									{(index + 1).toString().padStart(2, '0')}
+								</span>
+							</div>
+							
+							<p class="text-[9px] uppercase tracking-wider text-muted-grey mt-1">
+								{project.data.tech.slice(0, 3).join(' / ')}
+							</p>
+							
+							<p class="text-xs font-light leading-relaxed text-ink opacity-80 mt-3">
+								{project.data.summary}
+							</p>
+							
+							<div class="mt-4 text-[10px] uppercase tracking-widest font-semibold text-ink group-hover:text-muted-grey transition-colors">
+								View Tool →
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Custom footer layout -->
+	<footer class="py-24 px-6 border-t border-line bg-canvas text-ink">
+		<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Inquiries</p>
+				<a href={`mailto:${cv.basics.email}`} class="text-xl md:text-2xl font-light border-b border-transparent hover:border-ink transition-colors break-all">
+					{cv.basics.email}
+				</a>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Location</p>
+				<p class="text-sm text-muted-grey leading-relaxed">
+					{cv.basics.location}
+				</p>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Social</p>
+				<div class="flex flex-col gap-2">
+					<a href="https://github.com/chege" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">GitHub</a>
+					<a href="https://linkedin.com/in/christopheregebakken" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+		<div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-line flex justify-between">
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">© {new Date().getFullYear()} {cv.basics.name}</span>
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">Full Stack &amp; Platform Engineering</span>
+		</div>
+	</footer>
+</Layout>

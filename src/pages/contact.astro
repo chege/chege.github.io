@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FloatingNav from '../components/FloatingNav.astro';
+import cv from '../data/cv.json';
+---
+
+<Layout title="Contact | Christopher Chege">
+	<FloatingNav />
+	
+	<main class="min-h-screen bg-canvas text-ink">
+		<section class="pt-40 pb-32 px-6">
+			<div class="max-w-7xl mx-auto">
+				<p class="text-xs uppercase tracking-[0.3em] font-bold text-muted-grey mb-8">Contact</p>
+				<h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-light leading-[1.05] tracking-tight max-w-4xl text-balance mb-24">
+					For new project inquiries, system architecture, or consultations.
+				</h1>
+				
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-12 border-t border-line pt-16">
+					<!-- Column 1: Inquiries -->
+					<div class="md:col-span-4">
+						<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-grey mb-4">Direct Email</p>
+						<a 
+							href={`mailto:${cv.basics.email}`} 
+							class="font-heading text-xl sm:text-2xl md:text-3xl font-light border-b border-transparent hover:border-ink transition-colors break-all"
+						>
+							{cv.basics.email}
+						</a>
+						<p class="mt-6 text-sm text-muted-grey leading-relaxed max-w-sm font-sans">
+							A short note describing the technical challenge, product vision, and timeline is the best place to start.
+						</p>
+					</div>
+
+					<!-- Column 2: LinkedIn -->
+					<div class="md:col-span-4">
+						<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-grey mb-4">Network</p>
+						<a 
+							href="https://linkedin.com/in/christopheregebakken" 
+							target="_blank" 
+							rel="noopener noreferrer" 
+							class="font-heading text-2xl md:text-3xl font-light border-b border-transparent hover:border-ink transition-colors"
+						>
+							LinkedIn Profile
+						</a>
+						<p class="mt-6 text-sm text-muted-grey leading-relaxed max-w-sm font-sans">
+							Let's connect to discuss platform engineering, DevOps methodologies, and system scaling.
+						</p>
+					</div>
+
+					<!-- Column 3: Studio Base -->
+					<div class="md:col-span-4 font-sans">
+						<p class="text-[10px] uppercase tracking-[0.2em] font-bold text-muted-grey mb-4">Base</p>
+						<p class="font-heading text-2xl md:text-3xl font-light leading-snug">
+							Oslo<br/>
+							Norway
+						</p>
+						<p class="mt-6 text-sm text-muted-grey leading-relaxed max-w-sm">
+							Visits by appointment.<br/>
+							Available for remote collaboration or hybrid positions in the Oslo region.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Custom footer layout -->
+	<footer class="py-24 px-6 border-t border-line bg-canvas text-ink">
+		<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-16">
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Inquiries</p>
+				<a href={`mailto:${cv.basics.email}`} class="text-xl md:text-2xl font-light border-b border-transparent hover:border-ink transition-colors break-all">
+					{cv.basics.email}
+				</a>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Location</p>
+				<p class="text-sm text-muted-grey leading-relaxed">
+					{cv.basics.location}
+				</p>
+			</div>
+			<div class="space-y-4">
+				<p class="text-xs uppercase tracking-[0.2em] font-bold text-muted-grey">Social</p>
+				<div class="flex flex-col gap-2">
+					<a href="https://github.com/chege" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">GitHub</a>
+					<a href="https://linkedin.com/in/christopheregebakken" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-muted-grey transition-colors">LinkedIn</a>
+				</div>
+			</div>
+		</div>
+		<div class="max-w-7xl mx-auto mt-24 pt-8 border-t border-line flex justify-between">
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">© {new Date().getFullYear()} {cv.basics.name}</span>
+			<span class="text-[10px] uppercase tracking-widest text-muted-grey">Full Stack &amp; Platform Engineering</span>
+		</div>
+	</footer>
+</Layout>

@@ -1,0 +1,42 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import DeveloperConsole from './DeveloperConsole.astro';
+import { getCollection } from 'astro:content';
+
+const featuredProjects = await getCollection('projects', ({ data }) => {
+	return data.featured === true;
+});
+
+const sortedProjects = featuredProjects.sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+---
+
+<section class="mx-auto max-w-6xl px-6 py-12 md:py-16">
+	<div class="mb-12 flex items-center gap-4">
+		<h2 class="font-mono text-[10px] font-normal uppercase tracking-[0.28em] text-text-primary/42">Featured Work</h2>
+		<div class="h-px flex-grow bg-white/6"></div>
+	</div>
+
+	<div class="grid grid-cols-1 gap-6 md:grid-cols-6">
+		<DeveloperConsole />
+
+		{sortedProjects.map((project, index) => {
+			// Create a bento-style asymmetric grid pattern
+			let colSpan = "md:col-span-3"; // Default
+			if (index === 0) colSpan = "md:col-span-3";
+			if (index === 1) colSpan = "md:col-span-3";
+			if (index === 2) colSpan = "md:col-span-2";
+			if (index === 3) colSpan = "md:col-span-4";
+			if (index === 4) colSpan = "md:col-span-6";
+
+			return (
+				<ProjectCard 
+					title={project.data.title}
+					summary={project.data.summary}
+					tech={project.data.tech}
+					url={project.data.url}
+					className={colSpan}
+				/>
+			)
+		})}
+	</div>
+</section>

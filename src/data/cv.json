@@ -1,0 +1,353 @@
+{
+  "basics": {
+    "name": "Christopher Egebakken",
+    "label": "Full Stack & Platform Engineer",
+    "location": "Oslo, Norway",
+    "email": "christopher.egebakken@gmail.com",
+    "phone": "+47 934 71787",
+    "summary": "Full stack software developer with 20+ years of experience in frontend and backend development, skilled in agile and DevOps methodologies, and dedicated to best coding practices. Experienced in leading system architecture and managing projects from start to finish, with proficiency in cloud technologies like AWS and API development, enhancing team collaboration and efficiency in software development."
+  },
+  "skills": {
+    "role": ["Architect", "Developer", "Lead"],
+    "methodology": ["Scrum", "Lean", "Kanban"],
+    "backend": ["Java", "Kotlin", "Groovy", "Python", "Ruby"],
+    "frameworks": ["Spring", "Spring Boot", "Ratpack", "Javalin", "Hibernate", "GWT", "Wicket", "Richfaces"],
+    "frontend": ["Javascript", "TypeScript", "XML", "HTML", "CSS", "SASS", "XSL", "Angular", "React"],
+    "middleware": ["JBoss AS/EAP", "Jetty", "Oracle Weblogic", "Tomcat", "Active MQ", "Kafka"],
+    "databases": ["Oracle", "PostgreSQL", "MySQL", "MSSQL", "Neo4J", "DynamoDB"],
+    "cloud": ["AWS", "Azure"],
+    "infrastructure": ["Docker", "Puppet", "Jenkins", "Gitlab CI", "Maven", "Gradle", "Bicep"]
+  },
+  "work": [
+    {
+      "client": "KSAT",
+      "project": "Cloud Migration & Infrastructure Modernization",
+      "role": "Solution architect / Lead developer",
+      "employer": "KSAT",
+      "startDate": "2024-06",
+      "endDate": "Present",
+      "summary": "Planned and led the migration of on-premises databases to Azure, including the modernization and finalized architecture of Azure cloud infrastructure to follow idiomatic practices. Established secure hybrid connectivity between on-premises systems and Azure via ExpressRoute, and successfully re-implemented a key monolithic system into Kotlin Spring Boot.",
+      "highlights": [
+        "Planned and led the migration of on-premises databases to Azure, defining and finalising idiomatic Azure infrastructure.",
+        "Established secure hybrid network communications with on-premises legacy systems using ExpressRoute to facilitate secure DB migration.",
+        "Maintained and monitored Azure infrastructure hosting 7 active applications.",
+        "Architected and re-implemented the largest monolithic service as a decoupled Kotlin Spring Boot application as the sole developer.",
+        "Designed and set up modern CI/CD build pipelines and deployment infrastructure."
+      ],
+      "technologies": ["Azure", "ExpressRoute", "Kotlin", "Spring Boot", "Rust", "C#/.NET", "Python", "Bicep", "Docker", "CI/CD", "Git"]
+    },
+    {
+      "client": "DNB",
+      "project": "Dependency Cleanup and Security Enhancement",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2022-08",
+      "endDate": "2023-03",
+      "summary": "The project involved a comprehensive overhaul of Maven Java projects within the department. The primary focus was on removing vulnerable dependencies and restructuring the libraries and services to enhance security, efficiency, and maintainability.",
+      "highlights": [
+        "Eliminated vulnerable dependencies from all Maven Java projects, ensuring higher security standards and compliance.",
+        "Restructured and decoupled libraries, integrating them with Spring Boot auto-configuration. This approach streamlined the overall structure, leading to fewer library dependencies.",
+        "Collaborated with a colleague from a sister team to implement automatic library upgrades using Renovate Bot, enhancing ongoing maintenance efficiency."
+      ],
+      "technologies": ["Maven", "Java", "Spring Boot", "Renovate", "Python", "Git", "Gitlab"]
+    },
+    {
+      "client": "DNB",
+      "project": "Modernization of Shared Service Layer",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2020-06",
+      "endDate": "2024-06",
+      "summary": "Engaged in enhancing and modernizing Spring Boot services for DnB ShaSL, this project involved developing an anti-corruption layer to interface with legacy systems. The focus was on simplifying and stabilizing the existing codebase, making it more testable and maintainable. A significant aspect was ensuring the services catered to both internal and external consumers, providing a modern interface for diverse applications and facilitating easier consumption of services.",
+      "highlights": [
+        "Decoupled services and libraries through strategic code refactoring and reallocation.",
+        "Enhanced system performance by implementing caching and optimizing backend request processes.",
+        "Integrated Maven plugins and other tools to maintain coding standards and project structure.",
+        "Modernized the Spring Boot services, streamlining the codebase for better stability and testability.",
+        "Created and modified endpoints, adhering to REST best practices, to enhance the functionality and usability of the Spring Boot services in the Shared Service Layer."
+      ],
+      "technologies": ["Maven", "Java 17", "Spring", "Python", "Groovy", "DynamoDB", "Git", "Gitlab", "Kafka", "AWS", "Azure"]
+    },
+    {
+      "client": "DNB",
+      "project": "Jenkins Pipeline Optimization",
+      "role": "Solution architect / Devops",
+      "employer": "TCS",
+      "startDate": "2020-06",
+      "endDate": "2020-10",
+      "summary": "The project focused on enhancing the efficiency of build and deployment pipelines. Its primary aim was to significantly reduce execution times and manual effort. Through meticulous optimization, the project sought to streamline the development process, resulting in faster and more reliable builds.",
+      "highlights": [
+        "Reduced build time of Jenkins pipelines across various projects, resulting in a substantial reduction in execution times—ranging from 40-60% for some projects and up to 80% for others.",
+        "Addressed and rectified Maven configuration inefficiencies in the build process, leading to significant performance improvements and enhanced build process efficiency."
+      ],
+      "technologies": ["Maven", "Jenkins", "Groovy", "JUnit", "Git", "BitBucket", "Gitlab"]
+    },
+    {
+      "client": "Anonymous Client",
+      "project": "Anti Fraud",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2019-08",
+      "endDate": "2024-06",
+      "summary": "The client’s anti-fraud system validates payments by calling a 3rd party system to validate the payment information. The 3rd party system was replaced with a new system to improve the anti-fraud validation.",
+      "highlights": [
+        "Replaced old anti fraud provider with a new anti fraud provider.",
+        "Performed system administration, such as setup, deployment and optimization of shared and project-dedicated servers."
+      ],
+      "technologies": ["MSSQL DB", "H2 DB", "Java 8", "Kotlin", "Kafka", "Spring", "Embedded Apache Tomcat", "Git"]
+    },
+    {
+      "client": "Anonymous Client",
+      "project": "Payment",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2018-11",
+      "endDate": "2024-06",
+      "summary": "Further development of payment solutions covering payments with different forms of payments like credit card, Vipps, Swish etc.",
+      "highlights": [
+        "Further development of payment systems."
+      ],
+      "technologies": ["MSSQL DB", "Java 8", "Kafka", "Spring", "Embedded Apache Tomcat"]
+    },
+    {
+      "client": "Telenor",
+      "project": "FHS",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2018-04",
+      "endDate": "2024-06",
+      "summary": "Further development of an error management system that includes error reporting, error diagnosis, report generation and user management.",
+      "highlights": [
+        "Took part in planning of hardware migration from IBM AIX to Linux.",
+        "Further development of FHS."
+      ],
+      "technologies": ["Oracle DB", "Java 8", "JBOSS AS", "Apache Tomcat", "CVS"]
+    },
+    {
+      "client": "Bring",
+      "project": "NPB Shipping Guide",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2017-01",
+      "endDate": "2018-04",
+      "summary": "Implementation of new Posten / Bring services for the pricing engine Shipping Guide and development of an integration partner program for this API among others.",
+      "highlights": [
+        "Developed new integration partner program together with Brings business department.",
+        "Optimized deployment pipeline to Brings Price Engine Shipping Guide, which reduced time to deploy by 20%.",
+        "Developed a new UI for Shipping Guide.",
+        "Developed support for new Posten / Bring services.",
+        "Developed parallel run regression tests and price validation."
+      ],
+      "technologies": ["MySQL", "Postgres", "Java", "Ratpack", "Thymeleaf", "Jenkins Pipeline", "Python", "Puppet", "Git"]
+    },
+    {
+      "client": "Bring",
+      "project": "Booking Team",
+      "role": "Solution architect / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2016-01",
+      "endDate": "2016-12",
+      "summary": "Further development and maintenance of 2 public APIs which offer prices and pickup locations for shipments.",
+      "highlights": [
+        "Training of new developers.",
+        "Design and further development of the APIs."
+      ],
+      "technologies": ["MySQL", "Postgres", "MongoDB", "Oracle DB", "Java", "Python", "Spring", "Puppet", "Ruby", "Git"]
+    },
+    {
+      "client": "Bring",
+      "project": "Platform Team",
+      "role": "Devops / Full stack developer",
+      "employer": "TCS",
+      "startDate": "2015-04",
+      "endDate": "2015-12",
+      "summary": "The Posten / Bring Web Team develops among other things, logging solutions, booking of transportation, tracking, and consisting of approx. 40 people who work in lean teams that deploy to production without downtime several times a day. In order for this to be possible, there is continuous improvement of the infrastructure of all applications for which the Platform Team is responsible.",
+      "highlights": [
+        "Attended a 2-man team that maintained and developed infrastructure to enable the lean development of the department.",
+        "MySQL upgrade on 8 servers.",
+        "Updated puppet for all servers.",
+        "Developed new deployment scripts in connection with migration to new network and server infrastructure.",
+        "Provisioning of existing and new servers."
+      ],
+      "technologies": ["MySQL", "Postgres", "Oracle DB", "Puppet", "Bash", "Python", "Ruby", "Git", "Jenkins", "Nexus", "CentOS", "ElasticSearch", "Logstash", "Kibana", "Nginx"]
+    },
+    {
+      "client": "Stamina Interaktiv",
+      "project": "HSE",
+      "role": "Scrum master / Solution Architect / Full stack developer",
+      "employer": "Conduct",
+      "startDate": "2014-12",
+      "endDate": "2015-03",
+      "summary": "Stamina is a national chain consisting of gyms and publicly-approved corporate health services. The subsidiary Stamina Interaktiv delivers a web-based HSE solution that is their core product.",
+      "highlights": [
+        "Further development and maintenance of the HMS system.",
+        "Expanded core product to support staff manuals whose main focus was mobile interfaces."
+      ],
+      "technologies": ["JBoss EAP 6.2", "MySQL 5.6", "Hibernate 4", "RichFaces 4", "Bootstrap 3", "Git"]
+    },
+    {
+      "client": "Broadnet",
+      "project": "Doc Engine",
+      "role": "Solution architect / Developer",
+      "employer": "Conduct",
+      "startDate": "2013-12",
+      "endDate": "2014-11",
+      "summary": "Doc Engine is a key system in Broadnet's ecosystem that auto-documents and auto-commissions all internet services that allow the delivery department to deliver fiber and internet services to their customers much faster and ensures that Broadnet always has a full overview of their network.",
+      "highlights": [
+        "Further development and maintenance of DocEngine.",
+        "Performed system administration, such as setup, deployment and optimization of shared and project-dedicated servers."
+      ],
+      "technologies": ["Apache Wicket", "JBoss", "Ubuntu Linux", "JPA", "CDI", "RESTeasy", "PostgreSQL", "MySQL", "Oracle DB", "memcached", "Twitter Bootstrap", "BASH", "Git", "nginx"]
+    },
+    {
+      "client": "Broadnet",
+      "project": "VLANMAN og C3PE",
+      "role": "Solution architect / Full stack developer",
+      "employer": "Conduct",
+      "startDate": "2013-01",
+      "endDate": "2013-11",
+      "summary": "VLANMAN is a system that auto-allocates VLAN IDs and provides the user with an interface for managing VLAN data. C3PE is a system that is responsible for generating the CPE (router and switches) configuration and making it available for the equipment being shipped to customers.",
+      "highlights": [
+        "Developed C3PE.",
+        "Further developed VLANMAN.",
+        "As the only developer in the projects, I also performed system administration like setup, deployment and optimization of shared and project-dedicated servers."
+      ],
+      "technologies": ["Apache Wicket", "JBoss", "Ubuntu Linux", "JPA", "CDI", "RESTeasy", "PostgreSQL", "MySQL", "Oracle DB", "Twitter Bootstrap", "BASH", "Git", "nginx"]
+    },
+    {
+      "client": "Broadnet",
+      "project": "Portal",
+      "role": "Solution architect / Full stack developer",
+      "employer": "Conduct",
+      "startDate": "2012-01",
+      "endDate": "2012-12",
+      "summary": "Broadnet Portal is a user portal that integrates a variety of legacy systems and enables customers to manage their products.",
+      "highlights": [
+        "Further development and management of Broadnet Portal.",
+        "Obtaining and structuring requirements.",
+        "Automation of setup using Puppet.",
+        "Create integration tests using Arquillian."
+      ],
+      "technologies": ["JBoss AS 7", "JPA 2.0/Hibernate", "CDI", "Wicket", "Arquillian", "JAX-RS/RestEasy", "PostgreSQL", "Oracle 10g & 11g", "MySQL", "Git"]
+    },
+    {
+      "client": "Braathens IT Solutions",
+      "project": "SAS PNR validation",
+      "role": "System administrator / Solution architect / Back end developer",
+      "employer": "Braathens IT Solutions",
+      "startDate": "2010-08",
+      "endDate": "2011-12",
+      "summary": "The project was about tailor-making a PNR (Passenger Name Record) validation system that handled SAS' new booking client’s messages, as well as creating support procedures.",
+      "highlights": [
+        "System Administrator, which meant I approved major technical and design changes.",
+        "Further developed SAS PNR validation.",
+        "Responsible for establishing production support that meant creating all internal and external support procedures for first, second and third-line support, as well as configuring reporting tools."
+      ],
+      "technologies": ["JEE", "Oracle 11g", "Struts", "Maven", "Junit", "SVN"]
+    },
+    {
+      "client": "Braathens IT Solutions",
+      "project": "SAS product administration",
+      "role": "Solution architect / Full stack developer / Release manager",
+      "employer": "Braathens IT Solutions",
+      "startDate": "2010-01",
+      "endDate": "2010-07",
+      "summary": "As part of Braathens IT Solutions Travelpass solution, product management was tailored to SAS' requirements.",
+      "highlights": [
+        "Carried out the design and implementation of a product management system tailored to SAS, which involved both frontend and backend development.",
+        "Acted as a release manager.",
+        "SPOC for external consultants."
+      ],
+      "technologies": ["JEE", "JSP", "Oracle 11g", "Struts", "Maven", "Junit", "SVN"]
+    },
+    {
+      "client": "PFA Pension / NeoConsult",
+      "project": "PFA Pension Portal",
+      "role": "Solution architect / Front end developer",
+      "employer": "NeoConsult",
+      "startDate": "2009-03",
+      "endDate": "2009-12",
+      "summary": "PFA Pension Portal is a customer and customer adviser portal that offers customers administration of their own services and advisors a back office version of the portal. The portal was at the time available to over 500,000 customers. The project consisted of approx. 50 developers and 60 people from different departments within PFA Pension.",
+      "highlights": [
+        "Performed the design and implementation of the front end.",
+        "Requirements gathering."
+      ],
+      "technologies": ["JEE", "GWT", "Spring", "Oracle DB", "Maven", "JUnit", "ClearCase"]
+    },
+    {
+      "client": "Tele2 France / NeoConsult",
+      "project": "Tele2 France OWS til SFR migrering",
+      "role": "Project manager / Technical project manager",
+      "employer": "NeoConsult",
+      "startDate": "2008-01",
+      "endDate": "2009-02",
+      "summary": "The project included migration of customer data to 300,000 customers from OWS to SFR's own order system in connection with SFR's acquisition of Tele2Fr.",
+      "highlights": [
+        "Led the project with responsibility for 3 teams, a total of 13 people working on the operation, support and development of OWS.",
+        "Designed and participated in implementation of the migration solution, where the migration itself was completed 2 months before deadline."
+      ],
+      "technologies": ["Java", "Perl", "Oracle DB", "Ant", "JUnit", "SVN"]
+    },
+    {
+      "client": "Tele2 France / NeoConsult",
+      "project": "Tele2 France OWS",
+      "role": "Full stack developer",
+      "employer": "NeoConsult",
+      "startDate": "2006-03",
+      "endDate": "2007-12",
+      "summary": "OWS is a workflow engine running on a variety of Linux servers running Apache httpd and Tomcat as well as Oracle and PostgreSQL databases. The customized version of Tele2 France / SFR was used as an ordering system that handled customer and product management, billing and commissioning of fixed-line telephony. At the time, the project was the largest in NeoConsult's history and OWS had never been tested in scale with 2,500 users of the system.",
+      "highlights": [
+        "As part of two teams, a backend team consisting of 8 developers and a design team with 5 developers, I participated in the design and implementation of the OWS order system described above.",
+        "After 4 months into the project I was sent 9 weeks to Tele2 AB in Stockholm to represent the company under the SIT test and assist Tele2 AB and Tele2 France with technical decisions."
+      ],
+      "technologies": ["Java", "Perl", "Oracle DB", "Ant", "JUnit", "SVN"]
+    }
+  ],
+  "education": [
+    {
+      "period": "2001-08 – 2005-01",
+      "degree": "B.Sc. Eng. IKT",
+      "institution": "Copenhagen University College of Engineering"
+    },
+    {
+      "period": "2000-08 – 2001-06",
+      "degree": "Informasjon- og kommunikasjonsteknologi",
+      "institution": "HiA, Grimstad"
+    }
+  ],
+  "certifications": [
+    {
+      "date": "2014-02",
+      "name": "Persistence with Hibernate (JB297)"
+    },
+    {
+      "date": "2014-06",
+      "name": "Architecture skills – Kevlin Henney"
+    },
+    {
+      "date": "2012-02",
+      "name": "Certified scrum master"
+    },
+    {
+      "date": "2010-01",
+      "name": "Oracle Database Tuning 11g: Performance tuning"
+    }
+  ],
+  "volunteerism": [
+    {
+      "period": "2017-01 – 2018-04",
+      "role": "HSE representative",
+      "organization": "TCS Posten"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Norwegian",
+      "fluency": "Fluent"
+    },
+    {
+      "language": "English",
+      "fluency": "Fluent"
+    }
+  ]
+}
